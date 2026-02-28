@@ -141,7 +141,7 @@ export const login = async (req, res) => {
     }
     const isPasswordValid = await bcrypt.compare(
       password,
-      existingUser.password
+      existingUser.password,
     );
     if (!isPasswordValid) {
       return res.status(400).json({
@@ -160,12 +160,12 @@ export const login = async (req, res) => {
     const accessToken = jwt.sign(
       { id: existingUser._id },
       process.env.SECRET_KEY,
-      { expiresIn: "10d" }
+      { expiresIn: "10d" },
     );
     const refreshToken = jwt.sign(
       { id: existingUser._id },
       process.env.SECRET_KEY,
-      { expiresIn: "30d" }
+      { expiresIn: "30d" },
     );
 
     existingUser.isLoggedIn = true;
@@ -346,7 +346,7 @@ export const getUserById = async (req, res) => {
   try {
     const { userId } = req.params;
     const user = await User.findById(userId).select(
-      "-password -otp -otpExpiry -token"
+      "-password -otp -otpExpiry -token",
     );
     if (!user) {
       return res.status(404).json({
@@ -406,7 +406,7 @@ export const updateUser = async (req, res) => {
           (error, result) => {
             if (error) reject(error);
             else resolve(result);
-          }
+          },
         );
         stream.end(req.file.buffer);
       });
@@ -439,3 +439,5 @@ export const updateUser = async (req, res) => {
     });
   }
 };
+
+//he
